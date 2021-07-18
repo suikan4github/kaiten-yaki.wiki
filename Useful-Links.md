@@ -1,4 +1,24 @@
 # Full disk encryption
 
-## Dual booting
-### [Dual Booting Ubuntu With Windows 10 Pro With BitLocker Encryption](https://itsfoss.com/dual-boot-ubuntu-windows-bitlocker/)
+[Installing Ubuntu 20.04 to the LVM on LUKS (in Japanese)](https://myn.hatenablog.jp/entry/install-ubuntu-focal-with-lvm-on-luks)
+> A step-by-step guide with a detailed explanation. 
+
+[Full Disk Encryption](https://docs.voidlinux.org/installation/guides/fde.html)
+> A step-by-step guide of the Void Linux installation, in the Void Handbook. This guide doesn't use the void-installer. 
+
+[Install LVM LUKS](https://wiki.voidlinux.org/Install_LVM_LUKS)
+> Another step-by-step guide for Void Linux, in the Void Wiki. While this page is deprecated, this procedure with the void-installer is helpful to develop the Kaiten-yaki.
+
+# Dual-booting
+
+[Dual Booting Ubuntu With Windows 10 Pro With BitLocker Encryption](https://itsfoss.com/dual-boot-ubuntu-windows-bitlocker/)
+> A Beginner's guide to installing Ubuntu to 
+> - UEFI system
+> - Bitlocker enabled Windows. 
+
+> The biggest point is to disable the BitLocker at first and then re-enable it at last. Otherwise, changing the UEFI partition lets the BitLocker ask passphrase every time. 
+
+# Other 
+
+[Ubunt Desktop Installer](https://github.com/canonical/ubuntu-desktop-installer)
+> Ubuntu is making a new desktop installer. They are talking about the full disk encryption. 
