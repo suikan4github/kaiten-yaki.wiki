@@ -1,5 +1,5 @@
 # Full disk encryption
-## Step by step guide
+## How to
 [Installing Ubuntu 20.04 to the LVM on LUKS (in Japanese)](https://myn.hatenablog.jp/entry/install-ubuntu-focal-with-lvm-on-luks)
 > A step-by-step guide with a detailed explanation. 
 
@@ -13,7 +13,7 @@
 > A comprehensive guide to set up the system for the encrypted installation, in the archlinux.org. The information around cpio hook is very important to understand how the kernel decrypts the given root volume. 
 
 # Dual-booting
-
+## How to
 [Dual Booting Ubuntu With Windows 10 Pro With BitLocker Encryption](https://itsfoss.com/dual-boot-ubuntu-windows-bitlocker/)
 > A Beginner's guide to installing Ubuntu to 
 > - UEFI system
