@@ -1,3 +1,3 @@
 Welcome to the kaiten-yaki wiki!
-## Conetnts
-[Useful Links]
+## Contents
+- [[Useful Links|Useful-Links]]
