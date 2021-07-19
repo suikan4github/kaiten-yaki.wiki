@@ -8,6 +8,7 @@
 
 [Install LVM LUKS](https://wiki.voidlinux.org/Install_LVM_LUKS)
 > Another step-by-step guide for Void Linux, in the Void Wiki. While this page is deprecated, this procedure with the void-installer is helpful to develop the Kaiten-yaki.
+
 ## Technical Explanation
 [dm-crypt/System configuration](https://wiki.archlinux.org/title/Dm-crypt/System_configuration)
 > A comprehensive guide to set up the system for the encrypted installation, in the archlinux.org. The information around cpio hook is very important to understand how the kernel decrypts the given root volume. 
@@ -20,6 +21,10 @@
 > - Bitlocker enabled Windows. 
 >
 > The biggest point is to disable the BitLocker at first and then re-enable it at last. Otherwise, changing the UEFI partition lets the BitLocker ask passphrase every time. 
+
+## Technical Explanation
+[Dual Boot with Windows](https://wiki.archlinux.org/title/Dual_boot_with_Windows#Linux_before_Windows)
+> A Comprehensive guide of dual boot in archlinux.org. 
 
 # Other 
 
