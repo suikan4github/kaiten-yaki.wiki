@@ -2,7 +2,7 @@ The mistyping of the passphrase is painful, in the full disk encrypted Linux.
 
 In the usual encrypted Ubuntu install by Ubiquity, mistyping disk passphrase is warned by the kernel, and prompted to re-type. But in the full encrypted system, the user sees a boring message and command prompt. Usually, the user just gives up and reboot. It adds tens of second to reboot, and discourage the user to use a long passphrase. 
 
-![bios](../image/an01_bios.png)
+![bios](image/an01_bios.png)
 
 This application note explains how to recover from this condition, quickly.  
 
@@ -58,9 +58,9 @@ normal
 ```
 Following is the screenshot of the command sequence to recover the mistyping of the passphrase. 
 
-![bios](../image/an01_efi.png)
+![bios](image/an01_efi.png)
 
 ## Conclusion
 In the full disk encrypted system, mistyping of the passphrase is more painful than the partially encrypted system. The user can overcome this situation with several steps of commands and can show the normal boot menu. 
 
-![bios](../image/an01_normal.png)
+![bios](image/an01_normal.png)
