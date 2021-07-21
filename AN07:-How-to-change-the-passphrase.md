@@ -1,7 +1,19 @@
+Sometimes, user want to change the passphrase of the LUKS volume. The major reasons are : 
+- Update security.
+- [Shorten the waiting time|AN03:-The-ITERTIME-parameter-and-vulnerability]].
+
+In anyway, changing LUKS passphrase is tricky. This application note explain how to change the LUKS passphrase. 
+
+## Prerequisite
+- The system was installed by Kaiten-Yaki.
+- Working in the booted system. Not in the LiveCD system.
+- At least one vacant LUKS key slot. 
+
+The usage of the slot can be checked by the following command : 
 ```sh
 sudo cryptsetup luksDump /dev/sda1 | grep -i ABLED
 ```
-
+For example : 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksDump /dev/sda1 | grep -i ABLED
 Key Slot 0: ENABLED
@@ -13,23 +25,31 @@ Key Slot 5: DISABLED
 Key Slot 6: DISABLED
 Key Slot 7: DISABLED
 ```
+In this example, Slot 3-7 are vacant. 
 
+## Changing user passphrase
+The user passphrase is the one that user types during the boot. To change the user passphrase, follow the procedure : 
+1. Add temporary passphrase.
+1. Investigate the key slot of the existing user passphrase.
+1. Kill the key slot of the existing user passphrase.
+1. Add the new user passphrase.
+1. Delete the temporary passphrase.
+
+The temporary passphrase is redundant. You can change the passphrase without it. For example, you can kill the existing passphrase and then, add new passphrase. But, if some problem ( like power failure ) happen during the changing passphrase, this you may not be able to boot your system again. The procedure with the temporary passphrase doesn't have this risk.
+
+### Add temporary passphrase
+Use cryptsetup to add a temporary passphrase. Any easy passphrase is OK. For example "foo". 
 ```sh
-sudo cryptsetup luksAddKey /dev/sda1
+sudo cryptsetup luksAddKey --iter-time=<duration> /dev/sdXN
 ```
+Where X is device identifying string like A, B, C... N is number like 1, 2, 3. The device name is depend on the system. Check your device name at first. Duration is the time of the hash calculation between entering passphrase to the end of hash value calumniation. The unit is millisecond. See [AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
 
+Next, confirm the temporary passphrase is correctly set or not. Following command ask you to type the passphrase, and then, display which slot is matched. 
 ```sh
-sudo cryptsetup luksAddKey --iter-time=50 /dev/sda1
+sudo cryptsetup luksOpen -v --test-passphrase /dev/sdXN
 ```
-
+Following is the example of the adding temporary passphrase and confirmation. The temporary passphrase is set to the key slot 3. 
 ```sh
-sudo cryptsetup luksOpen -v --test-passphrase /dev/sda1
-```
-
-```sh
-takemasa@mate-vm:~$ sudo cryptsetup luksAddKey /dev/sda1
-Enter any existing passphrase: 
-Enter new passphrase for key slot: Error reading passphrase from terminal.
 takemasa@mate-vm:~$ sudo cryptsetup luksAddKey --iter-time=50 /dev/sda1
 Enter any existing passphrase: 
 Enter new passphrase for key slot: 
@@ -49,7 +69,7 @@ Key slot 3 unlocked.
 Command successful.
 takemasa@mate-vm:~$ 
 ```
-
+### Investigate the key slot of the existing user passphrase.
 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksOpen -v --test-passphrase /dev/sda1
