@@ -6,3 +6,4 @@ This page is still kind of "note". Not yet fully compiled.
 
 Above order is important. If you install Linux after BitLocker encryption, Windows is ask you the recovery key for each Windows booting.
 
+https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-recovery-guide-plan
