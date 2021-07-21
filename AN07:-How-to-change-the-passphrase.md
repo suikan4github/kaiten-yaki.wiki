@@ -32,10 +32,10 @@ The user passphrase is the one that user types during the boot. To change the us
 1. Add temporary passphrase.
 1. Investigate the key slot of the existing user passphrase.
 1. Kill the key slot of the existing user passphrase.
-1. Add the new user passphrase.
+1. Add a user passphrase.
 1. Delete the temporary passphrase.
 
-The temporary passphrase is redundant. You can change the passphrase without it. For example, you can kill the existing passphrase and then, add new passphrase. But, if some problem ( like power failure ) happen during the changing passphrase, this you may not be able to boot your system again. The procedure with the temporary passphrase doesn't have this risk.
+The temporary passphrase is redundant. You can change the passphrase without it. For example, you can use cryptsetup luksConvert to change the key directory. But a media failure during the conversion makes your system un-bootable. The procedure with the temporary passphrase reduces this risk.
 
 ### Add temporary passphrase
 Use cryptsetup to add a temporary passphrase. Any easy passphrase is OK. For example "foo". 
@@ -48,7 +48,7 @@ Next, confirm the temporary passphrase is correctly set or not. Following comman
 ```sh
 sudo cryptsetup luksOpen -v --test-passphrase /dev/sdXN
 ```
-Following is the example of the adding temporary passphrase and confirmation. The temporary passphrase is set to the key slot 3. 
+Following is an example of the adding temporary passphrase and confirmation. The temporary passphrase is set to the key slot 3. 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksAddKey --iter-time=50 /dev/sda1
 Enter any existing passphrase: 
@@ -69,13 +69,24 @@ Key slot 3 unlocked.
 Command successful.
 takemasa@mate-vm:~$ 
 ```
-### Investigate the key slot of the existing user passphrase.
+### Investigate the key slot of the existing user passphrase
+After adding temporary passphrase, investigate 
+
+```sh
+sudo cryptsetup luksOpen -v --test-passphrase /dev/sdXN
+```
+
 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksOpen -v --test-passphrase /dev/sda1
 Enter passphrase for /dev/sda1: 
 Key slot 0 unlocked.
 Command successful.
+```
+
+
+### Kill the key slot of the existing user passphrase
+```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksKillSlot /dev/sda1 0
 Enter any remaining passphrase: 
 takemasa@mate-vm:~$ sudo cryptsetup luksDump /dev/sda1 | grep -i ABLED
@@ -88,6 +99,7 @@ Key Slot 5: DISABLED
 Key Slot 6: DISABLED
 Key Slot 7: DISABLED
 ```
+### Add a user passphrase
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksAddKey --iter-time=50 /dev/sda1
 Enter any existing passphrase: 
@@ -98,7 +110,7 @@ Enter passphrase for /dev/sda1:
 Key slot 0 unlocked.
 Command successful.
 ```
-
+Delete the temporary passphrase
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksOpen -v --test-passphrase /dev/sda1
 Enter passphrase for /dev/sda1: 
