@@ -1,8 +1,8 @@
-Sometimes, user want to change the passphrase of the LUKS volume. The major reasons are : 
+Sometimes, users want to change the passphrase of the LUKS volume. The major reasons are : 
 - Update security.
 - [Shorten the waiting time|AN03:-The-ITERTIME-parameter-and-vulnerability]].
 
-In anyway, changing LUKS passphrase is tricky. This application note explain how to change the LUKS passphrase. 
+In any way, changing the LUKS passphrase is tricky. This application note explains how to change the LUKS passphrase. 
 
 ## Prerequisite
 - The system was installed by Kaiten-Yaki.
@@ -25,11 +25,11 @@ Key Slot 5: DISABLED
 Key Slot 6: DISABLED
 Key Slot 7: DISABLED
 ```
-In this example, Slot 3-7 are vacant. 
+In this example, slots 3-7 are vacant. 
 
 ## Changing user passphrase
-The user passphrase is the one that user types during the boot. To change the user passphrase, follow the procedure : 
-1. Add temporary passphrase.
+The user passphrase is the one that the user types during the boot. To change the user passphrase, follow the procedure : 
+1. Add a temporary passphrase.
 1. Investigate the key slot of the existing user passphrase.
 1. Kill the key slot of the existing user passphrase.
 1. Add a user passphrase.
@@ -40,17 +40,17 @@ The temporary passphrase is redundant. You can change the passphrase without it.
 ### Add temporary passphrase
 Use cryptsetup to add a temporary passphrase. Any easy passphrase is OK. For example "foo". 
 ```sh
-sudo cryptsetup luksAddKey --iter-time=<duration> /dev/sdXN
+sudo cryptsetup luksAddKey /dev/sdXN
 ```
-Where X is device identifying string like A, B, C... N is number like 1, 2, 3. The device name is depend on the system. Check your device name at first. Duration is the time of the hash calculation between entering passphrase to the end of hash value calumniation. The unit is millisecond. See [AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
+Where X is a device-identifying string like A, B, C... N is numbers like 1, 2, 3. The device name depends on the system. Check your device name at first. 
 
-Next, confirm the temporary passphrase is correctly set or not. Following command ask you to type the passphrase, and then, display which slot is matched. 
+Next, confirm the temporary passphrase is correctly set or not. The following command asks you to type the passphrase, and then, display which slot is matched. 
 ```sh
 sudo cryptsetup luksOpen -v --test-passphrase /dev/sdXN
 ```
 Following is an example of the adding temporary passphrase and confirmation. The temporary passphrase is set to the key slot 3. 
 ```sh
-takemasa@mate-vm:~$ sudo cryptsetup luksAddKey --iter-time=50 /dev/sda1
+takemasa@mate-vm:~$ sudo cryptsetup luksAddKey /dev/sda1
 Enter any existing passphrase: 
 Enter new passphrase for key slot: 
 Verify passphrase: 
@@ -70,12 +70,13 @@ Command successful.
 takemasa@mate-vm:~$ 
 ```
 ### Investigate the key slot of the existing user passphrase
-After adding temporary passphrase, investigate 
+After adding a temporary passphrase, investigate the slot that contains the current user passphrase. 
 
+Run the following command and type user passphrase when the command prompts. After a successful run, the command displays the corresponding key slot for the passphrase. 
 ```sh
 sudo cryptsetup luksOpen -v --test-passphrase /dev/sdXN
 ```
-
+The following is an example. We can see the given passphrase of the LUKS volume on /dev/sda1 is stored in the key slot 0.
 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksOpen -v --test-passphrase /dev/sda1
@@ -83,9 +84,15 @@ Enter passphrase for /dev/sda1:
 Key slot 0 unlocked.
 Command successful.
 ```
-
-
 ### Kill the key slot of the existing user passphrase
+Now, it's time to delete the key slot of the current passphrase. Run the cryptsetup luksKillSlot. 
+```sh
+sudo cryptsetup luksKillSlot /dev/sdXN <slot-to-delete>
+```
+Where \<slot-to-delete\> is the key slot number that we investigate above. 
+
+The following is an example. We can see the slot 0 is DISABLED, now. 
+
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksKillSlot /dev/sda1 0
 Enter any remaining passphrase: 
@@ -99,7 +106,14 @@ Key Slot 5: DISABLED
 Key Slot 6: DISABLED
 Key Slot 7: DISABLED
 ```
+
 ### Add a user passphrase
+```sh
+sudo cryptsetup luksAddKey --iter-time=<duration> /dev/sdXN
+```
+Where \<duration\> is the time of the hash calculation between entering passphrase to the end of hash value calumniation. The unit is a millisecond. See [AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
+
+The following is an example. We can see the new passphrase is added to the key slot 0.
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksAddKey --iter-time=50 /dev/sda1
 Enter any existing passphrase: 
@@ -110,7 +124,8 @@ Enter passphrase for /dev/sda1:
 Key slot 0 unlocked.
 Command successful.
 ```
-Delete the temporary passphrase
+### Delete the temporary passphrase
+Once the new passphrase is stored in a key slot correctly, We don't need the temporary passphrase anymore. In the following example, we investigate where the temporary passphrase is stored, and then delete that key slot. Be sure to type **temporary** passphrase, if prompted. 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksOpen -v --test-passphrase /dev/sda1
 Enter passphrase for /dev/sda1: 
@@ -120,6 +135,10 @@ takemasa@mate-vm:~$ sudo cryptsetup luksKillSlot /dev/sda1 3
 Enter any remaining passphrase: 
 takemasa@mate-vm:~$ 
 ```
+Now, everything is done. You can boot the system with a new user passphrase and the new duration. 
+
+## Changing kernel passphrase. 
+If a system is installed with Kaiten-yaki, each root volume has a unique random key in the /etc/luks/boot_os.keyfile. 
 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksOpen -v --test-passphrase /dev/sda1 -d /etc/luks/boot_os.keyfile
