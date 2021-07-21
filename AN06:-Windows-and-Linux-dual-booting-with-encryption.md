@@ -20,6 +20,6 @@ Following is the procedure.
 1. Install Linux as Full Disk Encryption with Kaiten-Yaki
 3. Resume BitLocker encryption to Windows. 
 
-Regarding the Full Disk Install by Kaiten-yaki, you need to care about the custom partition encryption. See [[AN04: How to make LUKS volume to the favorite partition|AN04:-How-to-make-LUKS-volume-to-the-favorite-partition]].
+Regarding the Full Disk Install by Kaiten-yaki, you need to care about the custom partition encryption. See [[AN04: How to make LUKS volume to the favorite partition|AN04:-How-to-make-LUKS-volume-on-the-favorite-partition]].
 
 
