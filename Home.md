@@ -10,3 +10,5 @@ Welcome to the kaiten-yaki wiki!
 ## Others
 - [[Useful Links|Useful-Links]]
 
+## Under construction
+- [[AN07: How to change the passphrase|AN07:-How-to-change-the-passphrase]]
