@@ -17,7 +17,7 @@ Following is the procedure.
 
 1. Turn off the Fast boot of Windows. 
 1. Suspend the BitLocker of Windows.
-1. [Make a LUKS volume on the new partition and Install Linux as Full Disk Encryption with Kaiten-Yaki](AN04:-How-to-make-LUKS-volume-on-the-favorite-partition).
+1. Install Linux as Full Disk Encryption with Kaiten-Yaki
 3. Resume BitLocker encryption to Windows. 
 
 Regarding the Full Disk Install by Kaiten-yaki, you need to care about the custom partition encryption. See [[AN04: How to make LUKS volume to the favorite partition|AN04:-How-to-make-LUKS-volume-to-the-favorite-partition]].
