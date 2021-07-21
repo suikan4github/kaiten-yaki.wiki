@@ -30,7 +30,7 @@ Some users may want to delete a key slot to install another distribution. In thi
 
 This section explains how to investigate the used slots. 
 
-First of all, user can list the status of the all LUKS key slots. The example of this command is shown below. Slot 0, 1, and 2 are occupied : 
+First of all, user can list the status of the all LUKS key slots. The example of this command is shown below. Slot 0, 1, and 2 are occupied: 
 ```
 takemasa@mate-vm:~$ sudo cryptsetup luksDump /dev/sda2 | grep -i bled
 Key Slot 0: ENABLED
@@ -50,7 +50,7 @@ cryptsetup -v --test-passphrase luksOpen /dev/sdXN
 ```
 Where X is a, b, c..., N is 1, 2, 3...
 
-The command will prompt to type the passphrase to decrypt. If the user types the correct passphrase, the command shows the key slot number of that passphrase. The followings are the example :  
+The command will prompt to type the passphrase to decrypt. If the user types the correct passphrase, the command shows the key slot number of that passphrase. The followings are the example:  
 ```
 takemasa@mate-vm:~$ sudo cryptsetup -v --test-passphrase luksOpen /dev/sda2
 Enter passphrase for /dev/sda2: 
@@ -64,7 +64,7 @@ Next, run the following command **for each** installation of distribution. This 
 ```sh
 sudo cryptsetup -v --test-passphrase luksOpen /dev/sdXN --key-file /etc/luks/boot_os.keyfile
 ```
-Followings are the sample execution : 
+Followings are the sample execution: 
 ```
 takemasa@mate-vm:~$ sudo cryptsetup -v --test-passphrase luksOpen /dev/sda2 --key-file /etc/luks/boot_os.keyfile
 Key slot 2 unlocked.
