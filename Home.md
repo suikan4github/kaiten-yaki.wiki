@@ -4,9 +4,9 @@ Welcome to the kaiten-yaki wiki!
 - [[AN02 : Managing LUKS key slots|AN02-:-Managing-LUKS-key-slots]].
 - [[AN03 : The ITERTIME parameter and vulnerability|AN03-:-The-ITERTIME-parameter-and-vulnerability]].
 - [[AN04 : How to make LUKS volume to the favorite partition|AN04-:-How-to-make-LUKS-volume-to-the-favorite-partition]].
+- [[AN05 : Salvaging by Super Grub2 Disk|AN05-:-Salvaging-by-Super-Grub2-Disk]].
 
 ## Others
 - [[Useful Links|Useful-Links]]
 - [[Windows and Linux dual booting with encryption | Windows-and-Linux-dual-booting-with-encryption]]
-- [[Rescue-by-Super-Grub2-Disk]]
 
