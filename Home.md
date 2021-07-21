@@ -8,4 +8,5 @@ Welcome to the kaiten-yaki wiki!
 ## Others
 - [[Useful Links|Useful-Links]]
 - [[Windows and Linux dual booting with encryption | Windows-and-Linux-dual-booting-with-encryption]]
+- [[Rescue-by-Super-Grub2-Disk]]
 
