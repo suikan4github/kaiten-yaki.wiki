@@ -1,6 +1,6 @@
 In case the GRUB is broken in a system, the system is unable to boot. Unfortunately, the LiveCD doesn't have the grub. So, it is not helpful. 
 
-The [Super Grub2 Disk](https://www.supergrubdisk.org/super-grub2-disk/)  is a very strong ISO image that can selvage your system easily, even if it is fully encrypted. You can recover your system easily by using this menu-driven software. 
+The [Super Grub2 Disk](https://www.supergrubdisk.org/super-grub2-disk/)  is a very strong ISO image that can salvage your system easily, even if it is fully encrypted. You can recover your system easily by using this menu-driven software. 
 
 ## Note on the dual booting with Windows
 The following sequence will overwrite the Windows boot loader and will let the Windows ask you to type the BitLocker recovery key. Make sure you did back up the recovery key, and suspend the BitLocker before the following tasks.  
