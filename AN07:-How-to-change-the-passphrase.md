@@ -154,7 +154,7 @@ The steps of the procedure are:
 1. Add that key file with the new --iter-time parameter. 
 1. Delete the original key slot. 
 
-**Note** : You have to do the following procedure on the Linux system you want to change. For example, if you want to change the 2nd Linux installation in your system, you have to start that 2nd installation and then, do the procedure. 
+**Note** : You have to do the following procedure on the Linux system you want to change. For example, if you want to change the 2nd Linux installation in your system, you have to start that 2nd Linux and then, do the procedure. 
 
 ### Identify the key slot number which is assigned to the specific key file
 First of all, you must identify which key slot is occupied by the key in the keyfile of the Linux installation. This can be done with the following command. 
