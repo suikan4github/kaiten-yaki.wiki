@@ -40,4 +40,4 @@ Now, it's time to run Kaiten-yaki
 ```sh
 source kaiten-yaki-ubuntu
 ```
-All other operations are the same as usual install. 
+All other operations are the same as usual install by Kaiten-yaki. 
