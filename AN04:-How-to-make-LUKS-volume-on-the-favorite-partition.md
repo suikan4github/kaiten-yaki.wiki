@@ -5,9 +5,9 @@ This application note explains how to use the favorite partition with favorite s
 ## Step 1: Making partitions
 To use custom partitioning, the user must create all partitions by themselves. The user can do it with the popular partitioning tool like gparted. It is recommended to set the partition table as  MBR and GPT for BIOS and EFI systems, respectively. 
 
-In this documentation, we assume the user wants to use /dev/sda5 as LUKS partition to install Ubuntu, as example. 
+In this documentation, we assume the user wants to use /dev/sda5 as LUKS partition to install Ubuntu, as an example. 
 ## Step 2: Configuration
-Next user must configure the config.sh. 
+Next, the user must configure the config.sh. 
 
 The first parameter to edit is **DEV** parameter which represents the target device. In this example, it must be set as /dev/sda.
 ```sh
@@ -36,8 +36,8 @@ cryptsetup luksFormat --iter-time "${ITERTIME}" --type=luks1 "${DEV}${CRYPTPARTI
 ```
 This command sets up the LUKS volume on the specified partition. This command also asks for the passphrase of this LUKS volume. 
 ## Step 4: Run Kaiten-yaki
-Now, it's a time to run Kaiten-yaki
+Now, it's time to run Kaiten-yaki
 ```sh
 source kaiten-yaki-ubuntu
 ```
-All other operations are same with usual install. 
+All other operations are the same as usual install. 
