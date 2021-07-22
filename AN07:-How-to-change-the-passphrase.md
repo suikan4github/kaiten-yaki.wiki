@@ -1,6 +1,6 @@
 Sometimes, users want to change the passphrase of the LUKS volume. The major reasons are : 
 - Update security.
-- [Shorten the waiting time|AN03:-The-ITERTIME-parameter-and-vulnerability]].
+- [[Shorten the waiting time|AN03:-The-ITERTIME-parameter-and-vulnerability]].
 
 In any way, changing the LUKS passphrase is tricky. This application note explains how to change the LUKS passphrase. 
 
