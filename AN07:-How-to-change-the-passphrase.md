@@ -42,13 +42,13 @@ Use cryptsetup to add a temporary passphrase. Any easy passphrase is OK. For exa
 ```sh
 sudo cryptsetup luksAddKey /dev/sdXN
 ```
-Where X is a device-identifying string like A, B, C... Also where N is numbers like 1, 2, 3. The device name depends on the system. Check your device name at first. 
+Where X is a device-identifying string like A, B, C... Also where N is numbers like 1, 2, 3. The device name depends on the system. Check your device name first. 
 
 Next, confirm the temporary passphrase is correctly set or not. The following command asks you to type the passphrase, and then, display which slot is matched. 
 ```sh
 sudo cryptsetup luksOpen -v --test-passphrase /dev/sdXN
 ```
-Following is an example of the adding temporary passphrase and confirmation. The temporary passphrase is set to the key slot 3. 
+Following is an example of adding a temporary passphrase and confirmation. The temporary passphrase is set to the key slot 3. 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksAddKey /dev/sda1
 Enter any existing passphrase: 
@@ -91,7 +91,7 @@ sudo cryptsetup luksKillSlot /dev/sdXN <slot-to-delete>
 ```
 Where \<slot-to-delete\> is the key slot number that we identify above. 
 
-The following is an example. We can see the slot 0 is DISABLED, now. 
+The following is an example. We can see slot 0 is DISABLED, now. 
 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksKillSlot /dev/sda1 0
@@ -138,7 +138,7 @@ takemasa@mate-vm:~$
 Now, everything is done. You can boot the system with a new user passphrase and the new duration. 
 
 ## Changing kernel passphrase. 
-If a system is installed with Kaiten-yaki, each root volume has a unique random binary key in the /etc/luks/boot_os.keyfile. From the view point of security, usually, you don't need to change this key because that is enough strong compared to the user passphrase. 
+If a system is installed with Kaiten-yaki, each root volume has a unique random binary key in the /etc/luks/boot_os.keyfile. From the viewpoint of security, usually, you don't need to change this key because that is enough strong compared to the user passphrase. 
 
 The possible motivation of the changing passphrase is --iter-time parameter to shorten the duration at mistyping of the user passphrase. See [AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
 
@@ -146,7 +146,7 @@ In this section, we assume:
 - A user who wants to change --iter-time parameter of the cryptsetup command. 
 - random key value is kept.
 
-The steps of procesure is : 
+The steps of the procedure are: 
 1. Identify the key slot number which is assigned to the specific key file. 
 1. Add that key file with the new --iter-time parameter. 
 1. Delete the original key slot. 
@@ -176,7 +176,7 @@ sudo cryptsetup luksAddKey --iter-time=<duration> /dev/sdXN /etc/luks/boot_os.ke
 ```
 Where \<duration\> is the time of the hash calculation. The unit is a millisecond. See [AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
 
-The following is an example. We can see the key is added to the key slot 3.
+The following is an example. We can see the key is added to key slot 3.
 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksDump /dev/sda1 | grep -i ABLED
@@ -206,7 +206,7 @@ At last, we can delete the key slot occupied by the old key.
 ```sh
 sudo cryptsetup luksKillSlot /dev/sdXN <slot-to-delete>
 ```
-Where \<slot-to-delete\> is the one we identified in above as occupied by the old key. 
+Where \<slot-to-delete\> is the one we identified above as occupied by the old key. 
 
 The following is an example. We can see the key slot 2 is deleted. 
 
@@ -225,4 +225,4 @@ Key Slot 7: DISABLED
 ```
 
 ## Conclusion
-While above procedures has been tested, the LUKS key manipulation is dangerous. If possible, keep using the working system, without modification. 
+While the above procedures have been tested, the LUKS key manipulation is dangerous. If possible, keep using the working system, without modification. 
