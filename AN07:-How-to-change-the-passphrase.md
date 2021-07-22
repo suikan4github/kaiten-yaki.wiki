@@ -154,7 +154,7 @@ The steps of the procedure are:
 1. Add that key file with the new --iter-time parameter. 
 1. Delete the original key slot. 
 
-**Note** : You have to do the following procedure on the Linux system you want to change. For example, if you want to change the 2nd Linux installation in your system, you have to start that 2nd Linux and then, do the procedure. 
+**Note**: You have to do the following procedure on the Linux system you want to change. For example, if you want to change the 2nd Linux installation in your system, you have to start that 2nd Linux and then, do the procedure. 
 
 ### Identify the key slot number which is assigned to the specific key file
 First of all, you must identify which key slot is occupied by the key in the keyfile of the Linux installation. This can be done with the following command. 
@@ -163,7 +163,7 @@ sudo cryptsetup luksOpen -v --test-passphrase /dev/sdXN -d /etc/luks/boot_os.key
 ```
 Where X is a, b, c, ...  Also where N is 1, 2, 3... The device name depends on the system. Check your device name at first. 
 
-The Followings are an example, we can see the key slot 2 is occupied by the key file. 
+The Followings are an example, we can see the key slot 2 is occupied by a value in the keyfile. 
 
 ```sh
 takemasa@mate-vm:~$ sudo cryptsetup luksOpen -v --test-passphrase /dev/sda1 -d /etc/luks/boot_os.keyfile
@@ -177,7 +177,7 @@ Next, add the key in the keyfile with the new iter-time parameter. You can do it
 ```sh
 sudo cryptsetup luksAddKey --iter-time=<duration> /dev/sdXN /etc/luks/boot_os.keyfile
 ```
-Where \<duration\> is the time of the hash calculation. The unit is a millisecond. See [AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
+Where \<duration\> is the time of the hash calculation. The unit is a millisecond. See [[AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
 
 The following is an example. We can see the key is added to key slot 3.
 
