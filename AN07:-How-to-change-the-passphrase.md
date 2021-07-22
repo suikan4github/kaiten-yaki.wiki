@@ -6,7 +6,7 @@ In any way, changing the LUKS passphrase is tricky. This application note explai
 
 ## Prerequisite
 - The system was installed by Kaiten-Yaki.
-- Working in the booted system. Not in the LiveCD system.
+- Working in the booted system. Not the LiveCD system.
 - At least one vacant LUKS key slot. 
 
 The usage of the slot can be checked by the following command : 
@@ -86,6 +86,8 @@ Command successful.
 ```
 ### Kill the key slot of the existing user passphrase
 Now, it's time to delete the key slot of the current passphrase. Run the cryptsetup luksKillSlot. 
+
+**Note:** To delete the key slot, cryptsetup prompts to input some passphrase which is **not** going to be delete. Type the temporary passphrase here. 
 ```sh
 sudo cryptsetup luksKillSlot /dev/sdXN <slot-to-delete>
 ```
