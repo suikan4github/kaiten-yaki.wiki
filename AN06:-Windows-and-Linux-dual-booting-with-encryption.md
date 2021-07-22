@@ -1,4 +1,4 @@
-The full disc encrypted dual booting of Windows and Linux is pretty easy in UEFI system. But there are several things you have to take care of. 
+The full disc encrypted dual booting of Windows and Linux is pretty easy in the UEFI system. But there are several things you have to take care of. 
 
 In this application note, we assume there is a Windows already installed and using BitLocker. 
 ## Prerequisite
@@ -8,7 +8,7 @@ The followings are very important:
 
 The Fast boot prevents the Windows shutdown completely. It keeps the internal condition of the Windows in the file system and skips some initialization to speed up. This may be affected accidentally, during the co-installed Linux works. Thus, it has to be turned off. 
 
-The BitLocker is not only encrypting the system but also watching the boot mechanism was interfaced by some third party. Thus, if you install Linux along with Windows, the BitLocker detects the change of the boot mechanism ( by GRUB ) and asks you to type the recovery key. To prevent this harmful situation, you should suspend the BitLocker during the installation of Linux. 
+The BitLocker is not only encrypting the system but also watching the boot mechanism was interfared by some third party. Thus, if you install Linux along with Windows, the BitLocker detects the change of the boot mechanism ( by GRUB ) and asks you to type the recovery key. To prevent this harmful situation, you should suspend the BitLocker during the installation of Linux. 
 
 Regarding the detail of the BitLocker, see the [BitLocker recovery guide](https://docs.microsoft.com/en-us/windows/security/information-protection/bitlocker/bitlocker-recovery-guide-plan) by Microsoft. 
 
