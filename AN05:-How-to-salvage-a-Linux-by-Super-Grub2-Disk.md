@@ -3,7 +3,7 @@ In case the GRUB is broken in a system, the system is unable to boot. Unfortunat
 The [Super Grub2 Disk](https://www.supergrubdisk.org/super-grub2-disk/)  is a very strong ISO image that can salvage your system easily, even if it is fully encrypted. You can recover your system easily by using this menu-driven software. 
 
 ## Note on the dual booting with Windows
-The following sequence will overwrite the Windows boot loader. Make sure you did back up the BitLocker recovery key, and suspend the BitLocker before the following tasks, to prevent the Windows prompts to input the BitLocker recovery key.  
+The following sequence will overwrite the Windows boot loader. Make sure you did back up the BitLocker recovery key. And then suspend the BitLocker before the following tasks, to prevent the Windows prompts to input the BitLocker recovery key.  
 
 ## Prerequisite 
 First of all, download an image of the Super Grub2 Disk from the [official site](https://www.supergrubdisk.org/super-grub2-disk/). And then, create a bootable media of the Super Grub2 Disk. 
