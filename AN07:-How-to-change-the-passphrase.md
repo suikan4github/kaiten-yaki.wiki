@@ -143,7 +143,7 @@ Now, everything is done. You can boot the system with a new user passphrase and 
 ## Changing kernel passphrase. 
 If a system is installed by Kaiten-yaki, each root volume has a unique random binary key in the /etc/luks/boot_os.keyfile. From the viewpoint of security, usually, you don't need to change this key because that is enough strong compared to the user passphrase. 
 
-The possible motivation of the changing passphrase is --iter-time parameter to shorten the duration at mistyping of the user passphrase. See [AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
+The possible motivation of the changing passphrase is --iter-time parameter to shorten the duration at mistyping of the user passphrase. See [[AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
 
 In this section, we assume:
 - A user who wants to change --iter-time parameter of the cryptsetup command. 
