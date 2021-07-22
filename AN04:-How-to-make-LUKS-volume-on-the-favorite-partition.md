@@ -34,7 +34,7 @@ Then, run the following command to create a LUKS volume.
 ```sh
 cryptsetup luksFormat --iter-time "${ITERTIME}" --type=luks1 "${DEV}${CRYPTPARTITION}"
 ```
-This command sets up the LUKS volume on the specified partition. This command also asks for the passphrase set to the LUKS volume. 
+This command sets up the LUKS volume on the specified partition. This command also asks for the passphrase going to be set to the LUKS volume. 
 ## Step 4: Run Kaiten-yaki
 Now, it's time to run Kaiten-yaki
 ```sh
