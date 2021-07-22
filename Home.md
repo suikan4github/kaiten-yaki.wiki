@@ -6,9 +6,9 @@ Welcome to the kaiten-yaki wiki!
 - [[AN04: How to make LUKS volume on the favorite partition|AN04:-How-to-make-LUKS-volume-on-the-favorite-partition]].
 - [[AN05: How to salvage a Linux by Super Grub2 Disk|AN05:-How-to-salvage-a-Linux-by-Super-Grub2-Disk]].
 - [[AN06: Windows and Linux dual booting with encryption | AN06:-Windows-and-Linux-dual-booting-with-encryption]]
+- [[AN07: How to change the passphrase|AN07:-How-to-change-the-passphrase]]
 
 ## Others
 - [[Useful Links|Useful-Links]]
 
 ## Under construction
-- [[AN07: How to change the passphrase|AN07:-How-to-change-the-passphrase]]
