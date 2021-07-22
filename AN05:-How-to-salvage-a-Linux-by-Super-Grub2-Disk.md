@@ -64,4 +64,4 @@ sudo grub-install
 
 The Super Grub2 disc is a strong and easy tool to salvage your Linux system when the GRUB is broken. 
 
-On the other hand, restoring your Linux GRUB may change the Windows boot loader and let it ask you the BitLocker recovery key. To be sure to backup your data and recovery key, suspend the BitLocker protection before fixing your GRUB. After you fix the GRUB, you can resume the BitLocker again. 
+On the other hand, restoring your Linux GRUB may change the Windows boot loader and let it ask you the BitLocker recovery key. To be sure to backup your data and recovery key. Also, suspend the BitLocker protection before fixing your GRUB. After you fix the GRUB, you can resume the BitLocker again. 
