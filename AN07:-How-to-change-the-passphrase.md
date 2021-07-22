@@ -110,10 +110,11 @@ Key Slot 7: DISABLED
 ```
 
 ### Add a user passphrase
+Finally, we can add a new user passphrase by cryptset luksAddKey command.
 ```sh
 sudo cryptsetup luksAddKey --iter-time=<duration> /dev/sdXN
 ```
-Where \<duration\> is the time of the hash calculation. The unit is a millisecond. See [AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
+Where \<duration\> is the time of the hash calculation. The unit is a millisecond. See [[AN03|AN03:-The-ITERTIME-parameter-and-vulnerability]] for details.
 
 The following is an example. We can see the new passphrase is added to the key slot 0.
 ```sh
