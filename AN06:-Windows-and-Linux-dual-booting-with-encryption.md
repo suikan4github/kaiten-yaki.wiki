@@ -89,4 +89,4 @@ All other things are the same as the usual installation by Kaiten-yaki.
 ### Resuming BitLocker
 After rebooting the system, if everything is OK, start Windows and turn the BitLocker on. 
 
-Now, Windows and Linux are protected by the BitLocker and the LUKS. 
+Now, Windows and Linux are protected by the BitLocker and the LUKS, respectively. 
