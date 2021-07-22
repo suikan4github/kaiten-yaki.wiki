@@ -147,7 +147,7 @@ The possible motivation of the changing passphrase is --iter-time parameter to s
 
 In this section, we assume:
 - A user who wants to change --iter-time parameter of the cryptsetup command. 
-- random key value is kept.
+- random key value is kept as the original value.
 
 The steps of the procedure are: 
 1. Identify the key slot number which is assigned to the specific key file. 
