@@ -16,6 +16,14 @@
 [dm-crypt/System configuration](https://wiki.archlinux.org/title/Dm-crypt/System_configuration)
 > A comprehensive guide to set up the system for the encrypted installation, in the archlinux.org. The information around cpio hook is very important to understand how the kernel decrypts the given root volume. 
 
+[Unlock LUKS encrypted Debian root with key file on boot partition](https://unix.stackexchange.com/questions/164403/unlock-luks-encrypted-debian-root-with-key-file-on-boot-partition)
+> Question and discussion around the trouble of the LUKS encryption. There is an interesting comment on the cryptsetup command KEYFILE_PATTERN.
+> In the Debian implementation, the key files are ignored even it is in the crypttab, except it is psecified KEYFILE_PATTERN shell variable. 
+
+[Debian Cryptsetup Initramfs integration : Storing keyfiles directly in the initrd](https://cryptsetup-team.pages.debian.net/cryptsetup/README.initramfs.html#storing-keyfiles-directly-in-the-initrd)
+> The technical note referred from the above discussion. 
+>> Among the key files listed in the crypttab(5), those matching the value of the environment variable KEYFILE_PATTERN (interpreted as a shell pattern) will be included in the initramfs image. For instance if /etc/crypttab lists two key files /etc/keys/{root,swap}.key, you can add the following to /etc/cryptsetup-initramfs/conf-hook to add them to the initrd.
+
 # Dual-booting
 ## How to
 [Dual Booting Ubuntu With Windows 10 Pro With BitLocker Encryption](https://itsfoss.com/dual-boot-ubuntu-windows-bitlocker/)
