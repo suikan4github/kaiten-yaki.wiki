@@ -3,6 +3,9 @@
 [Installing Ubuntu 20.04 to the LVM on LUKS (in Japanese)](https://myn.hatenablog.jp/entry/install-ubuntu-focal-with-lvm-on-luks)
 > A step-by-step guide with a detailed explanation. 
 
+[https://help.ubuntu.com/community/Full_Disk_Encryption_Howto_2019](https://help.ubuntu.com/community/Full_Disk_Encryption_Howto_2019)
+> Comprehensive guide of the Ubuntu Full Disk Encryption Installation.
+
 [Full Disk Encryption](https://docs.voidlinux.org/installation/guides/fde.html)
 > A step-by-step guide of the Void Linux installation, in the Void Handbook. This guide doesn't use the void-installer. 
 
